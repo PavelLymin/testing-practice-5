@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="21" skipped="0" tests="166" time="29.552" timestamp="2026-12-17T19:59:27.367281+07:00" hostname="MacBook-Pro-Pavel.local"><testcase classname="tests.test_acceptance" name="test_subscription_lifecycle_pause_resume_delete_and_logout" time="0.388" /><testcase classname="tests.test_acceptance" name="test_two_users_cannot_read_change_delete_or_count_each_others_subscriptions" time="0.726" /><testcase classname="tests.test_acceptance" name="test_failed_create_does_not_affect_next_successful_operation" time="0.364" /><testcase classname="tests.test_analytics_api" name="test_analytics_empty_store_is_zero" time="0.357" /><testcase classname="tests.test_analytics_api" name="test_analytics_uses_only_own_active_subscriptions_and_does_not_mutate_db" time="0.722" /><testcase classname="tests.test_analytics_api" name="test_invalid_query_does_not_calculate_or_change_db[params0]" time="0.361" /><testcase classname="tests.test_analytics_api" name="test_invalid_query_does_not_calculate_or_change_db[params1]" time="0.360" /><testcase classname="tests.test_analytics_api" name="test_invalid_query_does_not_calculate_or_change_db[params2]" time="0.359" /><testcase classname="tests.test_analytics_api" name="test_invalid_query_does_not_calculate_or_change_db[params3]" time="0.361" /><testcase classname="tests.test_analytics_api" name="test_invalid_query_does_not_calculate_or_change_db[params4]" time="0.360" /><testcase classname="tests.test_analytics_api" name="test_reversed_range_returns_business_error_without_changes" time="0.357" /><testcase classname="tests.test_analytics_api" name="test_single_day_range_has_inclusive_boundaries[2026-01-08-100.0]" time="0.359" /><testcase classname="tests.test_analytics_api" name="test_single_day_range_has_inclusive_boundaries[2026-01-09-0.0]" time="0.358" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-01-week-2026-01-01-2026-01-31-5]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-01-week-2026-01-08-2026-01-15-2]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-01-week-2026-01-08-2026-01-08-1]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-01-week-2026-01-02-2026-01-07-0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-01-month-2026-01-01-2026-12-31-12]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-01-month-2026-06-02-2026-06-30-0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-02-01-month-2026-01-01-2026-01-31-0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2025-06-15-year-2026-01-01-2026-12-31-1]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2024-02-29-year-2025-02-28-2025-02-28-1]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_charges_manual_oracle[2026-01-31-month-2026-02-28-2026-02-28-1]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_add_months_calendar_boundaries[2026-01-31-1-2026-02-28]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_add_months_calendar_boundaries[2024-01-31-1-2024-02-29]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_add_months_calendar_boundaries[2026-12-31-1-2027-01-31]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_add_months_calendar_boundaries[2024-02-29-12-2025-02-28]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_next_billing_date[week-expected0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_next_billing_date[month-expected1]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_next_billing_date[year-expected2]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_unknown_period_raises" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_total_and_input_immutability[rows0-0.0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_total_and_input_immutability[rows1-10.0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_total_and_input_immutability[rows2-800.0]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_total_and_input_immutability[rows3-0.21]" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_only_active_rows_invoke_charge_counter" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_invalid_range_neither_counts_nor_changes_input" time="0.000" /><testcase classname="tests.test_analytics_service" name="test_count_invalid_range_raises" time="0.000" /><testcase classname="tests.test_api" name="test_create_persists_exact_subscription_and_delegates_once[week]" time="0.358" /><testcase classname="tests.test_api" name="test_create_persists_exact_subscription_and_delegates_once[month]" time="0.359" /><testcase classname="tests.test_api" name="test_create_persists_exact_subscription_and_delegates_once[year]" time="0.360" /><testcase classname="tests.test_api" name="test_default_start_date_is_today[False]" time="0.358" /><testcase classname="tests.test_api" name="test_default_start_date_is_today[True]" time="0.357" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes0]" time="0.360" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes1]" time="0.355" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes2]" time="0.356" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes3]" time="0.355" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes4]" time="0.360" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes5]" time="0.358" /><testcase classname="tests.test_api" name="test_invalid_create_schema_does_not_call_service_or_write[changes6]" time="0.357" /><testcase classname="tests.test_api" name="test_invalid_period_does_not_allocate_id_or_insert[day]" time="0.358" /><testcase classname="tests.test_api" name="test_invalid_period_does_not_allocate_id_or_insert[]" time="0.357" /><testcase classname="tests.test_api" name="test_invalid_period_does_not_allocate_id_or_insert[MONTH]" time="0.359" /><testcase classname="tests.test_api" name="test_list_contains_only_own_active_and_paused_without_writes" time="0.714" /><testcase classname="tests.test_api" name="test_patch_changes_only_status_and_calls_service[statuses0]" time="0.362" /><testcase classname="tests.test_api" name="test_patch_changes_only_status_and_calls_service[statuses1]" time="0.363" /><testcase classname="tests.test_api" name="test_invalid_status_does_not_call_service_or_mutate[deleted]" time="0.360" /><testcase classname="tests.test_api" name="test_invalid_status_does_not_call_service_or_mutate[]" time="0.358" /><testcase classname="tests.test_api" name="test_invalid_status_does_not_call_service_or_mutate[PAUSED]" time="0.359" /><testcase classname="tests.test_api" name="test_invalid_status_does_not_call_service_or_mutate[None]" time="0.361" /><testcase classname="tests.test_api" name="test_missing_or_foreign_subscription_returns_404_and_preserves_entire_db[missing-patch]" time="0.709" /><testcase classname="tests.test_api" name="test_missing_or_foreign_subscription_returns_404_and_preserves_entire_db[missing-delete]" time="0.710" /><testcase classname="tests.test_api" name="test_missing_or_foreign_subscription_returns_404_and_preserves_entire_db[foreign-patch]" time="0.733" /><testcase classname="tests.test_api" name="test_missing_or_foreign_subscription_returns_404_and_preserves_entire_db[foreign-delete]" time="0.707" /><testcase classname="tests.test_api" name="test_delete_keeps_full_record_and_hides_it_from_list" time="0.360" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/auth/me:get]" time="0.005" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/auth/logout:post]" time="0.005" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/subscriptions:get]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/subscriptions:post]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/subscriptions/1:patch]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/subscriptions/1:delete]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[missing-token-/api/v1/analytics/expenses:get]" time="0.007" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/auth/me:get]" time="0.005" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/auth/logout:post]" time="0.005" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/subscriptions:get]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/subscriptions:post]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/subscriptions/1:patch]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/subscriptions/1:delete]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[wrong-scheme-/api/v1/analytics/expenses:get]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/auth/me:get]" time="0.005" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/auth/logout:post]" time="0.005" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/subscriptions:get]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/subscriptions:post]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/subscriptions/1:patch]" time="0.007" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/subscriptions/1:delete]" time="0.006" /><testcase classname="tests.test_api" name="test_protected_routes_reject_invalid_auth_without_business_calls_or_db_changes[garbage-token-/api/v1/analytics/expenses:get]" time="0.018" /><testcase classname="tests.test_api" name="test_missing_required_create_field_does_not_write[title]" time="0.357" /><testcase classname="tests.test_api" name="test_missing_required_create_field_does_not_write[amount]" time="0.357" /><testcase classname="tests.test_api" name="test_missing_required_create_field_does_not_write[period]" time="0.359" /><testcase classname="tests.test_api" name="test_invalid_path_id_does_not_call_service_or_change_db[patch]" time="0.361" /><testcase classname="tests.test_api" name="test_invalid_path_id_does_not_call_service_or_change_db[delete]" time="0.361" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[malformed-json-post-/api/v1/auth/register]" time="0.360" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[malformed-json-post-/api/v1/auth/login]" time="0.356" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[malformed-json-post-/api/v1/subscriptions]" time="0.358" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[malformed-json-patch-/api/v1/subscriptions/1]" time="0.357" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[missing-body-post-/api/v1/auth/register]" time="0.359" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[missing-body-post-/api/v1/auth/login]" time="0.360" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[missing-body-post-/api/v1/subscriptions]" time="0.361" /><testcase classname="tests.test_api" name="test_invalid_json_does_not_reach_business_logic_or_write[missing-body-patch-/api/v1/subscriptions/1]" time="0.361" /><testcase classname="tests.test_auth_api" name="test_registration_persists_verifiable_hash_and_hides_password[12345678]" time="0.527" /><testcase classname="tests.test_auth_api" name="test_registration_persists_verifiable_hash_and_hides_password[password123]" time="0.525" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload0]" time="0.005" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload1]" time="0.005" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload2]" time="0.004" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload3]" time="0.004" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload4]" time="0.004" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload5]" time="0.005" /><testcase classname="tests.test_auth_api" name="test_invalid_registration_does_not_call_service_or_change_db[payload6]" time="0.004" /><testcase classname="tests.test_auth_api" name="test_duplicate_registration_preserves_hash_record_and_sequences" time="0.352" /><testcase classname="tests.test_auth_api" name="test_login_issues_signed_expiring_token_for_saved_user_without_db_writes" time="0.353" /><testcase classname="tests.test_auth_api" name="test_bad_credentials_do_not_issue_token_or_write_db[user@example.com-wrong-password]" time="0.354" /><testcase classname="tests.test_auth_api" name="test_bad_credentials_do_not_issue_token_or_write_db[unknown@example.com-password123]" time="0.181" /><testcase classname="tests.test_auth_api" name="test_me_returns_saved_user_without_password_and_without_writes" time="0.363" /><testcase classname="tests.test_auth_api" name="test_logout_revokes_only_current_session_and_repeated_logout_is_read_only" time="0.540" /><testcase classname="tests.test_auth_api" name="test_invalid_jwt_is_rejected_without_writes[expired-Token expired]" time="0.180" /><testcase classname="tests.test_auth_api" name="test_invalid_jwt_is_rejected_without_writes[bad-signature-Invalid token]" time="0.180" /><testcase classname="tests.test_auth_service" name="test_register_hashes_password_and_persists_exact_record" time="0.004" /><testcase classname="tests.test_auth_service" name="test_duplicate_does_not_hash_allocate_id_or_insert" time="0.004" /><testcase classname="tests.test_auth_service" name="test_authenticate_verifies_saved_hash_without_writes[valid]" time="0.005" /><testcase classname="tests.test_auth_service" name="test_authenticate_verifies_saved_hash_without_writes[wrong-password]" time="0.003" /><testcase classname="tests.test_auth_service" name="test_unknown_email_does_not_verify_password_or_write" time="0.003" /><testcase classname="tests.test_auth_service" name="test_revoke_passes_exact_jti_to_store" time="0.004" /><testcase classname="tests.test_auth_service" name="test_revocation_check_delegates_to_store[True]" time="0.003" /><testcase classname="tests.test_auth_service" name="test_revocation_check_delegates_to_store[False]" time="0.003" /><testcase classname="tests.test_defects" name="test_DEF_01_billing_keeps_original_calendar_day[month-early]" time="0.001"><failure message="assert 100.0 == 0">start = '2026-01-31', period = 'month', day = '2026-03-28', expected = 0
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+&gt;       assert actual == expected
+E       assert 100.0 == 0
+
+tests/test_defects.py:30: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_01_billing_keeps_original_calendar_day[month-anchor]" time="0.000"><failure message="assert 0.0 == 100">start = '2026-01-31', period = 'month', day = '2026-03-31', expected = 100
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+&gt;       assert actual == expected
+E       assert 0.0 == 100
+
+tests/test_defects.py:30: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_01_billing_keeps_original_calendar_day[leap-early]" time="0.000"><failure message="assert 100.0 == 0">start = '2024-02-29', period = 'year', day = '2028-02-28', expected = 0
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+&gt;       assert actual == expected
+E       assert 100.0 == 0
+
+tests/test_defects.py:30: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_01_billing_keeps_original_calendar_day[leap-anchor]" time="0.000"><failure message="assert 0.0 == 100">start = '2024-02-29', period = 'year', day = '2028-02-29', expected = 100
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+&gt;       assert actual == expected
+E       assert 0.0 == 100
+
+tests/test_defects.py:30: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_01_calendar_anchor_is_preserved_in_api" time="0.359"><failure message="assert 0.0 == 100.0">client = &lt;starlette.testclient.TestClient object at 0x108ccb350&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYjJiNDkxYWRmNTdjNDY3NThkOTFmNjZhYThiMGIyMmQiLCJleHAiOjE3OTc1MTU5OTN9.eyTrnRzsO4JJfPQI1jwedliv9OLUDswC3bx6_9ATcwI'}
+make_subscription = &lt;function make_subscription.&lt;locals&gt;.create at 0x108ccfe20&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108e4f100&gt;
+
+    @pytest.mark.integration
+    def test_DEF_01_calendar_anchor_is_preserved_in_api(client, auth_headers, make_subscription, snapshot):
+        make_subscription(amount=100, start_date='2026-01-31')
+        before = snapshot()
+        response = client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                              params={'date_from': '2026-03-31', 'date_to': '2026-03-31'})
+        assert snapshot() == before
+        assert response.status_code == 200
+&gt;       assert response.json()['total_expenses'] == 100.0
+E       assert 0.0 == 100.0
+
+tests/test_defects.py:41: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_02_deleted_subscription_cannot_be_restored_by_status_patch" time="0.004"><failure message="Failed: DID NOT RAISE SubscriptionNotFoundError">mock_store = &lt;NonCallableMagicMock spec_set='InMemoryStore' id='4446047600'&gt;
+
+    @pytest.mark.unit
+    def test_DEF_02_deleted_subscription_cannot_be_restored_by_status_patch(mock_store):
+        row = {'id': 1, 'user_id': 7, 'status': 'deleted'}
+        before = deepcopy(row)
+        mock_store.get_subscription.return_value = row
+&gt;       with pytest.raises(subscriptions_service.SubscriptionNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SubscriptionNotFoundError
+
+tests/test_defects.py:49: Failed</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_02_deleted_subscription_stays_deleted_via_api" time="0.359"><failure message="assert (200, False) == (404, True)&#10;  &#10;  At index 0 diff: 200 != 404&#10;  Use -v to get more diff">client = &lt;starlette.testclient.TestClient object at 0x108ccaf10&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiOTYwYmU2YWQxNmQ0NDcyOWI0Y2Y2MzhjOGViZTYxOWEiLCJleHAiOjE3OTc1MTU5OTN9.T36u8NwR3xJc48SRth0tAxo1w8Ml_198cPBXzTp0huo'}
+make_subscription = &lt;function make_subscription.&lt;locals&gt;.create at 0x108e8dc60&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108e8ff60&gt;
+
+    @pytest.mark.integration
+    def test_DEF_02_deleted_subscription_stays_deleted_via_api(
+        client, auth_headers, make_subscription, snapshot,
+    ):
+        created = make_subscription()
+        path = f"/api/v1/subscriptions/{created['id']}"
+        assert client.delete(path, headers=auth_headers).status_code == 200
+        before = snapshot()
+        response = client.patch(path, headers=auth_headers, json={'status': 'active'})
+&gt;       assert (response.status_code, snapshot() == before) == (404, True)
+E       assert (200, False) == (404, True)
+E         
+E         At index 0 diff: 200 != 404
+E         Use -v to get more diff
+
+tests/test_defects.py:63: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-exp]" time="0.181"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108cca9c0&gt;
+register_user = &lt;function register_user.&lt;locals&gt;.register at 0x108ecd9e0&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108ece5c0&gt;
+remove = ('exp',), claims = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+&gt;       assert response.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+tests/test_defects.py:78: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-jti]" time="0.181"><failure message="assert 500 == 401&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108cc97b0&gt;
+register_user = &lt;function register_user.&lt;locals&gt;.register at 0x108ece520&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108ecc220&gt;
+remove = ('jti',), claims = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+&gt;       assert response.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_defects.py:78: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-sub]" time="0.184"><failure message="assert 500 == 401&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108cca7a0&gt;
+register_user = &lt;function register_user.&lt;locals&gt;.register at 0x108ecf6a0&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108ece340&gt;
+remove = ('sub',), claims = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+&gt;       assert response.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_defects.py:78: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[invalid-sub]" time="0.183"><failure message="assert 500 == 401&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108cc8490&gt;
+register_user = &lt;function register_user.&lt;locals&gt;.register at 0x1090749a0&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x109075da0&gt;, remove = ()
+claims = {'sub': 'not-an-integer'}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+&gt;       assert response.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_defects.py:78: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_04_token_subject_must_reference_existing_user[list]" time="0.007"><failure message="assert (200, True) == (401, True)&#10;  &#10;  At index 0 diff: 200 != 401&#10;  Use -v to get more diff">client = &lt;starlette.testclient.TestClient object at 0x108df8490&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108ccf6a0&gt;, method = 'get'
+path = '/api/v1/subscriptions', kwargs = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('method', 'path', 'kwargs'), [
+        ('get', '/api/v1/subscriptions', {}),
+        ('post', '/api/v1/subscriptions', {'json': SUBSCRIPTION}),
+        ('get', '/api/v1/analytics/expenses', {'params': {
+            'date_from': '2026-01-01', 'date_to': '2026-01-31'}}),
+    ], ids=['list', 'create', 'analytics'])
+    def test_DEF_04_token_subject_must_reference_existing_user(
+        client, snapshot, method, path, kwargs,
+    ):
+        headers = signed_headers(999)
+        before = snapshot()
+        response = client.request(method, path, headers=headers, **kwargs)
+&gt;       assert (response.status_code, snapshot() == before) == (401, True)
+E       assert (200, True) == (401, True)
+E         
+E         At index 0 diff: 200 != 401
+E         Use -v to get more diff
+
+tests/test_defects.py:95: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_04_token_subject_must_reference_existing_user[create]" time="0.007"><failure message="assert (201, False) == (401, True)&#10;  &#10;  At index 0 diff: 201 != 401&#10;  Use -v to get more diff">client = &lt;starlette.testclient.TestClient object at 0x108df8f30&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108f47380&gt;, method = 'post'
+path = '/api/v1/subscriptions'
+kwargs = {'json': {'title': 'Netflix', 'amount': 10.0, 'period': 'month', 'start_date': '2026-01-01'}}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('method', 'path', 'kwargs'), [
+        ('get', '/api/v1/subscriptions', {}),
+        ('post', '/api/v1/subscriptions', {'json': SUBSCRIPTION}),
+        ('get', '/api/v1/analytics/expenses', {'params': {
+            'date_from': '2026-01-01', 'date_to': '2026-01-31'}}),
+    ], ids=['list', 'create', 'analytics'])
+    def test_DEF_04_token_subject_must_reference_existing_user(
+        client, snapshot, method, path, kwargs,
+    ):
+        headers = signed_headers(999)
+        before = snapshot()
+        response = client.request(method, path, headers=headers, **kwargs)
+&gt;       assert (response.status_code, snapshot() == before) == (401, True)
+E       assert (201, False) == (401, True)
+E         
+E         At index 0 diff: 201 != 401
+E         Use -v to get more diff
+
+tests/test_defects.py:95: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_04_token_subject_must_reference_existing_user[analytics]" time="0.007"><failure message="assert (200, True) == (401, True)&#10;  &#10;  At index 0 diff: 200 != 401&#10;  Use -v to get more diff">client = &lt;starlette.testclient.TestClient object at 0x108ccae00&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108ecf9c0&gt;, method = 'get'
+path = '/api/v1/analytics/expenses'
+kwargs = {'params': {'date_from': '2026-01-01', 'date_to': '2026-01-31'}}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('method', 'path', 'kwargs'), [
+        ('get', '/api/v1/subscriptions', {}),
+        ('post', '/api/v1/subscriptions', {'json': SUBSCRIPTION}),
+        ('get', '/api/v1/analytics/expenses', {'params': {
+            'date_from': '2026-01-01', 'date_to': '2026-01-31'}}),
+    ], ids=['list', 'create', 'analytics'])
+    def test_DEF_04_token_subject_must_reference_existing_user(
+        client, snapshot, method, path, kwargs,
+    ):
+        headers = signed_headers(999)
+        before = snapshot()
+        response = client.request(method, path, headers=headers, **kwargs)
+&gt;       assert (response.status_code, snapshot() == before) == (401, True)
+E       assert (200, True) == (401, True)
+E         
+E         At index 0 diff: 200 != 401
+E         Use -v to get more diff
+
+tests/test_defects.py:95: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account[ascii]" time="0.355"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x108df9590&gt;
+store = &lt;app.db.memory.InMemoryStore object at 0x108e05fd0&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108e8dc60&gt;
+prefix = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('prefix', ['a' * 72, 'я' * 36], ids=['ascii', 'utf8'])
+    def test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account(
+        client, store, snapshot, prefix,
+    ):
+        before = snapshot()
+        registered = client.post('/api/v1/auth/register', json={
+            'email': EMAIL, 'password': prefix + 'X',
+        })
+        # Допустимы два исправления: явно отклонять &gt;72 байт или хешировать
+        # весь пароль безопасной схемой. Молчаливое усечение недопустимо.
+        if registered.status_code == 400:
+            assert snapshot() == before
+            assert 'detail' in registered.json()
+            return
+        assert registered.status_code == 201
+        assert store.get_user_by_email(EMAIL) is not None
+        before_login = snapshot()
+        wrong = client.post('/api/v1/auth/login', json={'email': EMAIL, 'password': prefix + 'Y'})
+        assert snapshot() == before_login
+&gt;       assert wrong.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+tests/test_defects.py:118: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account[utf8]" time="0.356"><failure message="assert 200 == 401&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">client = &lt;starlette.testclient.TestClient object at 0x108df98c0&gt;
+store = &lt;app.db.memory.InMemoryStore object at 0x108ec3150&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108e4d9e0&gt;
+prefix = 'яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('prefix', ['a' * 72, 'я' * 36], ids=['ascii', 'utf8'])
+    def test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account(
+        client, store, snapshot, prefix,
+    ):
+        before = snapshot()
+        registered = client.post('/api/v1/auth/register', json={
+            'email': EMAIL, 'password': prefix + 'X',
+        })
+        # Допустимы два исправления: явно отклонять &gt;72 байт или хешировать
+        # весь пароль безопасной схемой. Молчаливое усечение недопустимо.
+        if registered.status_code == 400:
+            assert snapshot() == before
+            assert 'detail' in registered.json()
+            return
+        assert registered.status_code == 201
+        assert store.get_user_by_email(EMAIL) is not None
+        before_login = snapshot()
+        wrong = client.post('/api/v1/auth/login', json={'email': EMAIL, 'password': prefix + 'Y'})
+        assert snapshot() == before_login
+&gt;       assert wrong.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+tests/test_defects.py:118: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_06_max_date_range_does_not_overflow[week]" time="0.361"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108df8af0&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiNDVmZmNlOTY4ZjRlNDBhNDllNzM4NGE0MGQ5ZjYzZTQiLCJleHAiOjE3OTc1MTU5OTV9.zePDC98Y3eMvD0qXAMxel9Hg6lsVGMlWDMvjvtf_4jk'}
+make_subscription = &lt;function make_subscription.&lt;locals&gt;.create at 0x109076660&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x109074fe0&gt;, period = 'week'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('period', ['week', 'month', 'year'])
+    def test_DEF_06_max_date_range_does_not_overflow(
+        http_client, auth_headers, make_subscription, snapshot, period,
+    ):
+        make_subscription(amount=100, period=period, start_date='9999-12-31')
+        before = snapshot()
+        response = http_client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                                   params={'date_from': '9999-12-31', 'date_to': '9999-12-31'})
+        assert snapshot() == before
+&gt;       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_defects.py:131: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_06_max_date_range_does_not_overflow[month]" time="0.363"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108df9040&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiM2NlNmI5OTQ1ZmU5NDBiN2I0YWVkYTdkZmFhZTJiYTMiLCJleHAiOjE3OTc1MTU5OTV9.0kZZFKh2MQldOyaXyzUHlcZQRu9hOQxcV7JROxUMsgs'}
+make_subscription = &lt;function make_subscription.&lt;locals&gt;.create at 0x109078f40&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x1090799e0&gt;
+period = 'month'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('period', ['week', 'month', 'year'])
+    def test_DEF_06_max_date_range_does_not_overflow(
+        http_client, auth_headers, make_subscription, snapshot, period,
+    ):
+        make_subscription(amount=100, period=period, start_date='9999-12-31')
+        before = snapshot()
+        response = http_client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                                   params={'date_from': '9999-12-31', 'date_to': '9999-12-31'})
+        assert snapshot() == before
+&gt;       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_defects.py:131: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_06_max_date_range_does_not_overflow[year]" time="0.361"><failure message="assert 500 == 200&#10; +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code">http_client = &lt;starlette.testclient.TestClient object at 0x108dfa7a0&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYTM4YWQwMmEwZWEzNDQxMmJjM2NkODdmOTIwZDA2YmEiLCJleHAiOjE3OTc1MTU5OTZ9.7I_R4Kd-0W0p_eo-ekunqVZY2crhhWA3OWqqe--xZFM'}
+make_subscription = &lt;function make_subscription.&lt;locals&gt;.create at 0x109079b20&gt;
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x10907bd80&gt;, period = 'year'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('period', ['week', 'month', 'year'])
+    def test_DEF_06_max_date_range_does_not_overflow(
+        http_client, auth_headers, make_subscription, snapshot, period,
+    ):
+        make_subscription(amount=100, period=period, start_date='9999-12-31')
+        before = snapshot()
+        response = http_client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                                   params={'date_from': '9999-12-31', 'date_to': '9999-12-31'})
+        assert snapshot() == before
+&gt;       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = &lt;Response [500 Internal Server Error]&gt;.status_code
+
+tests/test_defects.py:131: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_07_nonfinite_amount_is_rejected_without_persisting[Infinity]" time="0.362"><failure message="assert (201, False) == (400, True)&#10;  &#10;  At index 0 diff: 201 != 400&#10;  Use -v to get more diff">http_client = &lt;starlette.testclient.TestClient object at 0x108df8380&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYjljMzI4MmJiZTRmNDhhMjhiZjg0NzFhNDY2ZGM2ZDMiLCJleHAiOjE3OTc1MTU5OTZ9.oWqhyCCSBadSKTz8FeQmXG4CbA63SiBcjyjSIDWK0bU'}
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x109090b80&gt;
+amount = 'Infinity'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('amount', ['Infinity', '1e309'])
+    def test_DEF_07_nonfinite_amount_is_rejected_without_persisting(
+        http_client, auth_headers, snapshot, amount,
+    ):
+        before = snapshot()
+        response = http_client.post('/api/v1/subscriptions', headers=auth_headers,
+                                    json={**SUBSCRIPTION, 'amount': amount})
+&gt;       assert (response.status_code, snapshot() == before) == (400, True)
+E       assert (201, False) == (400, True)
+E         
+E         At index 0 diff: 201 != 400
+E         Use -v to get more diff
+
+tests/test_defects.py:143: AssertionError</failure></testcase><testcase classname="tests.test_defects" name="test_DEF_07_nonfinite_amount_is_rejected_without_persisting[1e309]" time="0.359"><failure message="assert (201, False) == (400, True)&#10;  &#10;  At index 0 diff: 201 != 400&#10;  Use -v to get more diff">http_client = &lt;starlette.testclient.TestClient object at 0x108e5a140&gt;
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYzA5YmMxYjU1NWNkNDU5OWE4MTIyMWE3NjU5ZGNjZDEiLCJleHAiOjE3OTc1MTU5OTZ9.ywIEjHCo-x1_HWx1B-wNSyvkpyM1_ltzfsGAkHKPccA'}
+snapshot = &lt;function snapshot.&lt;locals&gt;.&lt;lambda&gt; at 0x108eecae0&gt;
+amount = '1e309'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('amount', ['Infinity', '1e309'])
+    def test_DEF_07_nonfinite_amount_is_rejected_without_persisting(
+        http_client, auth_headers, snapshot, amount,
+    ):
+        before = snapshot()
+        response = http_client.post('/api/v1/subscriptions', headers=auth_headers,
+                                    json={**SUBSCRIPTION, 'amount': amount})
+&gt;       assert (response.status_code, snapshot() == before) == (400, True)
+E       assert (201, False) == (400, True)
+E         
+E         At index 0 diff: 201 != 400
+E         Use -v to get more diff
+
+tests/test_defects.py:143: AssertionError</failure></testcase><testcase classname="tests.test_subscriptions_service" name="test_create_persists_all_fields_once[week]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_create_persists_all_fields_once[month]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_create_persists_all_fields_once[year]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_invalid_period_does_not_touch_store[day]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_invalid_period_does_not_touch_store[]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_invalid_period_does_not_touch_store[MONTH]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_list_queries_owner_and_excludes_only_deleted_without_mutation" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_update_changes_only_status[active-paused]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_update_changes_only_status[paused-active]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_update_changes_only_status[active-active]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_update_changes_only_status[paused-paused]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_invalid_status_neither_reads_nor_changes_record[deleted]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_invalid_status_neither_reads_nor_changes_record[]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_invalid_status_neither_reads_nor_changes_record[PAUSED]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_missing_or_foreign_record_is_unchanged[missing-update]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_missing_or_foreign_record_is_unchanged[missing-delete]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_missing_or_foreign_record_is_unchanged[foreign-update]" time="0.005" /><testcase classname="tests.test_subscriptions_service" name="test_missing_or_foreign_record_is_unchanged[foreign-delete]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_soft_delete_keeps_record_and_all_other_fields[active]" time="0.003" /><testcase classname="tests.test_subscriptions_service" name="test_soft_delete_keeps_record_and_all_other_fields[paused]" time="0.004" /><testcase classname="tests.test_subscriptions_service" name="test_soft_delete_keeps_record_and_all_other_fields[deleted]" time="0.003" /></testsuite></testsuites>

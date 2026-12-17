@@ -1,0 +1,9 @@
+/Users/pavellyamin/Downloads/FAST_API/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+Дополнительная диагностика причин DEF-06/07, 17.12.2026
+DEF-06: week OverflowError date value out of range
+DEF-06: month ValueError year 10000 is out of range
+DEF-06: year ValueError year 10000 is out of range
+DEF-07 POST: 201 {"id":1,"user_id":1,"title":"Netflix","amount":null,"period":"month","start_date":"2026-01-01","status":"active"}
+DEF-07 saved amount: inf
+DEF-07 analytics: 200 {"date_from":"2026-01-01","date_to":"2026-01-31","total_expenses":null}

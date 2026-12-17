@@ -1,0 +1,536 @@
+........................................................................ [ 43%]
+....................................................FFFFFFFFFFFFFFFFFFFF [ 86%]
+F.....................                                                   [100%]
+=================================== FAILURES ===================================
+_________ test_DEF_01_billing_keeps_original_calendar_day[month-early] _________
+
+start = '2026-01-31', period = 'month', day = '2026-03-28', expected = 0
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+>       assert actual == expected
+E       assert 100.0 == 0
+
+tests/test_defects.py:30: AssertionError
+________ test_DEF_01_billing_keeps_original_calendar_day[month-anchor] _________
+
+start = '2026-01-31', period = 'month', day = '2026-03-31', expected = 100
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+>       assert actual == expected
+E       assert 0.0 == 100
+
+tests/test_defects.py:30: AssertionError
+_________ test_DEF_01_billing_keeps_original_calendar_day[leap-early] __________
+
+start = '2024-02-29', period = 'year', day = '2028-02-28', expected = 0
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+>       assert actual == expected
+E       assert 100.0 == 0
+
+tests/test_defects.py:30: AssertionError
+_________ test_DEF_01_billing_keeps_original_calendar_day[leap-anchor] _________
+
+start = '2024-02-29', period = 'year', day = '2028-02-29', expected = 100
+
+    @pytest.mark.unit
+    @pytest.mark.parametrize(('start', 'period', 'day', 'expected'), [
+        ('2026-01-31', 'month', '2026-03-28', 0),
+        ('2026-01-31', 'month', '2026-03-31', 100),
+        ('2024-02-29', 'year', '2028-02-28', 0),
+        ('2024-02-29', 'year', '2028-02-29', 100),
+    ], ids=['month-early', 'month-anchor', 'leap-early', 'leap-anchor'])
+    def test_DEF_01_billing_keeps_original_calendar_day(start, period, day, expected):
+        rows = [{'amount': 100, 'period': period, 'start_date': date.fromisoformat(start),
+                 'status': 'active'}]
+        before = deepcopy(rows)
+        actual = analytics_service.calculate_expenses(rows, date.fromisoformat(day), date.fromisoformat(day))
+        assert rows == before
+>       assert actual == expected
+E       assert 0.0 == 100
+
+tests/test_defects.py:30: AssertionError
+_______________ test_DEF_01_calendar_anchor_is_preserved_in_api ________________
+
+client = <starlette.testclient.TestClient object at 0x108ccb350>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYjJiNDkxYWRmNTdjNDY3NThkOTFmNjZhYThiMGIyMmQiLCJleHAiOjE3OTc1MTU5OTN9.eyTrnRzsO4JJfPQI1jwedliv9OLUDswC3bx6_9ATcwI'}
+make_subscription = <function make_subscription.<locals>.create at 0x108ccfe20>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108e4f100>
+
+    @pytest.mark.integration
+    def test_DEF_01_calendar_anchor_is_preserved_in_api(client, auth_headers, make_subscription, snapshot):
+        make_subscription(amount=100, start_date='2026-01-31')
+        before = snapshot()
+        response = client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                              params={'date_from': '2026-03-31', 'date_to': '2026-03-31'})
+        assert snapshot() == before
+        assert response.status_code == 200
+>       assert response.json()['total_expenses'] == 100.0
+E       assert 0.0 == 100.0
+
+tests/test_defects.py:41: AssertionError
+_____ test_DEF_02_deleted_subscription_cannot_be_restored_by_status_patch ______
+
+mock_store = <NonCallableMagicMock spec_set='InMemoryStore' id='4446047600'>
+
+    @pytest.mark.unit
+    def test_DEF_02_deleted_subscription_cannot_be_restored_by_status_patch(mock_store):
+        row = {'id': 1, 'user_id': 7, 'status': 'deleted'}
+        before = deepcopy(row)
+        mock_store.get_subscription.return_value = row
+>       with pytest.raises(subscriptions_service.SubscriptionNotFoundError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE SubscriptionNotFoundError
+
+tests/test_defects.py:49: Failed
+____________ test_DEF_02_deleted_subscription_stays_deleted_via_api ____________
+
+client = <starlette.testclient.TestClient object at 0x108ccaf10>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiOTYwYmU2YWQxNmQ0NDcyOWI0Y2Y2MzhjOGViZTYxOWEiLCJleHAiOjE3OTc1MTU5OTN9.T36u8NwR3xJc48SRth0tAxo1w8Ml_198cPBXzTp0huo'}
+make_subscription = <function make_subscription.<locals>.create at 0x108e8dc60>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108e8ff60>
+
+    @pytest.mark.integration
+    def test_DEF_02_deleted_subscription_stays_deleted_via_api(
+        client, auth_headers, make_subscription, snapshot,
+    ):
+        created = make_subscription()
+        path = f"/api/v1/subscriptions/{created['id']}"
+        assert client.delete(path, headers=auth_headers).status_code == 200
+        before = snapshot()
+        response = client.patch(path, headers=auth_headers, json={'status': 'active'})
+>       assert (response.status_code, snapshot() == before) == (404, True)
+E       assert (200, False) == (404, True)
+E         
+E         At index 0 diff: 200 != 404
+E         Use -v to get more diff
+
+tests/test_defects.py:63: AssertionError
+_____ test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-exp] ______
+
+http_client = <starlette.testclient.TestClient object at 0x108cca9c0>
+register_user = <function register_user.<locals>.register at 0x108ecd9e0>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108ece5c0>
+remove = ('exp',), claims = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+>       assert response.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_defects.py:78: AssertionError
+_____ test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-jti] ______
+
+http_client = <starlette.testclient.TestClient object at 0x108cc97b0>
+register_user = <function register_user.<locals>.register at 0x108ece520>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108ecc220>
+remove = ('jti',), claims = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+>       assert response.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/test_defects.py:78: AssertionError
+_____ test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-sub] ______
+
+http_client = <starlette.testclient.TestClient object at 0x108cca7a0>
+register_user = <function register_user.<locals>.register at 0x108ecf6a0>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108ece340>
+remove = ('sub',), claims = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+>       assert response.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/test_defects.py:78: AssertionError
+_____ test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[invalid-sub] ______
+
+http_client = <starlette.testclient.TestClient object at 0x108cc8490>
+register_user = <function register_user.<locals>.register at 0x1090749a0>
+snapshot = <function snapshot.<locals>.<lambda> at 0x109075da0>, remove = ()
+claims = {'sub': 'not-an-integer'}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('remove', 'claims'), [
+        (('exp',), {}), (('jti',), {}), (('sub',), {}), ((), {'sub': 'not-an-integer'}),
+    ], ids=['missing-exp', 'missing-jti', 'missing-sub', 'invalid-sub'])
+    def test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500(
+        http_client, register_user, snapshot, remove, claims,
+    ):
+        row = register_user()
+        headers = signed_headers(row['id'], remove=remove, **claims)
+        before = snapshot()
+        response = http_client.get('/api/v1/auth/me', headers=headers)
+        assert snapshot() == before
+>       assert response.status_code == 401
+E       assert 500 == 401
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/test_defects.py:78: AssertionError
+_________ test_DEF_04_token_subject_must_reference_existing_user[list] _________
+
+client = <starlette.testclient.TestClient object at 0x108df8490>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108ccf6a0>, method = 'get'
+path = '/api/v1/subscriptions', kwargs = {}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('method', 'path', 'kwargs'), [
+        ('get', '/api/v1/subscriptions', {}),
+        ('post', '/api/v1/subscriptions', {'json': SUBSCRIPTION}),
+        ('get', '/api/v1/analytics/expenses', {'params': {
+            'date_from': '2026-01-01', 'date_to': '2026-01-31'}}),
+    ], ids=['list', 'create', 'analytics'])
+    def test_DEF_04_token_subject_must_reference_existing_user(
+        client, snapshot, method, path, kwargs,
+    ):
+        headers = signed_headers(999)
+        before = snapshot()
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert (response.status_code, snapshot() == before) == (401, True)
+E       assert (200, True) == (401, True)
+E         
+E         At index 0 diff: 200 != 401
+E         Use -v to get more diff
+
+tests/test_defects.py:95: AssertionError
+________ test_DEF_04_token_subject_must_reference_existing_user[create] ________
+
+client = <starlette.testclient.TestClient object at 0x108df8f30>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108f47380>, method = 'post'
+path = '/api/v1/subscriptions'
+kwargs = {'json': {'title': 'Netflix', 'amount': 10.0, 'period': 'month', 'start_date': '2026-01-01'}}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('method', 'path', 'kwargs'), [
+        ('get', '/api/v1/subscriptions', {}),
+        ('post', '/api/v1/subscriptions', {'json': SUBSCRIPTION}),
+        ('get', '/api/v1/analytics/expenses', {'params': {
+            'date_from': '2026-01-01', 'date_to': '2026-01-31'}}),
+    ], ids=['list', 'create', 'analytics'])
+    def test_DEF_04_token_subject_must_reference_existing_user(
+        client, snapshot, method, path, kwargs,
+    ):
+        headers = signed_headers(999)
+        before = snapshot()
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert (response.status_code, snapshot() == before) == (401, True)
+E       assert (201, False) == (401, True)
+E         
+E         At index 0 diff: 201 != 401
+E         Use -v to get more diff
+
+tests/test_defects.py:95: AssertionError
+______ test_DEF_04_token_subject_must_reference_existing_user[analytics] _______
+
+client = <starlette.testclient.TestClient object at 0x108ccae00>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108ecf9c0>, method = 'get'
+path = '/api/v1/analytics/expenses'
+kwargs = {'params': {'date_from': '2026-01-01', 'date_to': '2026-01-31'}}
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize(('method', 'path', 'kwargs'), [
+        ('get', '/api/v1/subscriptions', {}),
+        ('post', '/api/v1/subscriptions', {'json': SUBSCRIPTION}),
+        ('get', '/api/v1/analytics/expenses', {'params': {
+            'date_from': '2026-01-01', 'date_to': '2026-01-31'}}),
+    ], ids=['list', 'create', 'analytics'])
+    def test_DEF_04_token_subject_must_reference_existing_user(
+        client, snapshot, method, path, kwargs,
+    ):
+        headers = signed_headers(999)
+        before = snapshot()
+        response = client.request(method, path, headers=headers, **kwargs)
+>       assert (response.status_code, snapshot() == before) == (401, True)
+E       assert (200, True) == (401, True)
+E         
+E         At index 0 diff: 200 != 401
+E         Use -v to get more diff
+
+tests/test_defects.py:95: AssertionError
+_ test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account[ascii] _
+
+client = <starlette.testclient.TestClient object at 0x108df9590>
+store = <app.db.memory.InMemoryStore object at 0x108e05fd0>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108e8dc60>
+prefix = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('prefix', ['a' * 72, 'я' * 36], ids=['ascii', 'utf8'])
+    def test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account(
+        client, store, snapshot, prefix,
+    ):
+        before = snapshot()
+        registered = client.post('/api/v1/auth/register', json={
+            'email': EMAIL, 'password': prefix + 'X',
+        })
+        # Допустимы два исправления: явно отклонять >72 байт или хешировать
+        # весь пароль безопасной схемой. Молчаливое усечение недопустимо.
+        if registered.status_code == 400:
+            assert snapshot() == before
+            assert 'detail' in registered.json()
+            return
+        assert registered.status_code == 201
+        assert store.get_user_by_email(EMAIL) is not None
+        before_login = snapshot()
+        wrong = client.post('/api/v1/auth/login', json={'email': EMAIL, 'password': prefix + 'Y'})
+        assert snapshot() == before_login
+>       assert wrong.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_defects.py:118: AssertionError
+_ test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account[utf8] _
+
+client = <starlette.testclient.TestClient object at 0x108df98c0>
+store = <app.db.memory.InMemoryStore object at 0x108ec3150>
+snapshot = <function snapshot.<locals>.<lambda> at 0x108e4d9e0>
+prefix = 'яяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('prefix', ['a' * 72, 'я' * 36], ids=['ascii', 'utf8'])
+    def test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account(
+        client, store, snapshot, prefix,
+    ):
+        before = snapshot()
+        registered = client.post('/api/v1/auth/register', json={
+            'email': EMAIL, 'password': prefix + 'X',
+        })
+        # Допустимы два исправления: явно отклонять >72 байт или хешировать
+        # весь пароль безопасной схемой. Молчаливое усечение недопустимо.
+        if registered.status_code == 400:
+            assert snapshot() == before
+            assert 'detail' in registered.json()
+            return
+        assert registered.status_code == 201
+        assert store.get_user_by_email(EMAIL) is not None
+        before_login = snapshot()
+        wrong = client.post('/api/v1/auth/login', json={'email': EMAIL, 'password': prefix + 'Y'})
+        assert snapshot() == before_login
+>       assert wrong.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests/test_defects.py:118: AssertionError
+______________ test_DEF_06_max_date_range_does_not_overflow[week] ______________
+
+http_client = <starlette.testclient.TestClient object at 0x108df8af0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiNDVmZmNlOTY4ZjRlNDBhNDllNzM4NGE0MGQ5ZjYzZTQiLCJleHAiOjE3OTc1MTU5OTV9.zePDC98Y3eMvD0qXAMxel9Hg6lsVGMlWDMvjvtf_4jk'}
+make_subscription = <function make_subscription.<locals>.create at 0x109076660>
+snapshot = <function snapshot.<locals>.<lambda> at 0x109074fe0>, period = 'week'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('period', ['week', 'month', 'year'])
+    def test_DEF_06_max_date_range_does_not_overflow(
+        http_client, auth_headers, make_subscription, snapshot, period,
+    ):
+        make_subscription(amount=100, period=period, start_date='9999-12-31')
+        before = snapshot()
+        response = http_client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                                   params={'date_from': '9999-12-31', 'date_to': '9999-12-31'})
+        assert snapshot() == before
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/test_defects.py:131: AssertionError
+_____________ test_DEF_06_max_date_range_does_not_overflow[month] ______________
+
+http_client = <starlette.testclient.TestClient object at 0x108df9040>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiM2NlNmI5OTQ1ZmU5NDBiN2I0YWVkYTdkZmFhZTJiYTMiLCJleHAiOjE3OTc1MTU5OTV9.0kZZFKh2MQldOyaXyzUHlcZQRu9hOQxcV7JROxUMsgs'}
+make_subscription = <function make_subscription.<locals>.create at 0x109078f40>
+snapshot = <function snapshot.<locals>.<lambda> at 0x1090799e0>
+period = 'month'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('period', ['week', 'month', 'year'])
+    def test_DEF_06_max_date_range_does_not_overflow(
+        http_client, auth_headers, make_subscription, snapshot, period,
+    ):
+        make_subscription(amount=100, period=period, start_date='9999-12-31')
+        before = snapshot()
+        response = http_client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                                   params={'date_from': '9999-12-31', 'date_to': '9999-12-31'})
+        assert snapshot() == before
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/test_defects.py:131: AssertionError
+______________ test_DEF_06_max_date_range_does_not_overflow[year] ______________
+
+http_client = <starlette.testclient.TestClient object at 0x108dfa7a0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYTM4YWQwMmEwZWEzNDQxMmJjM2NkODdmOTIwZDA2YmEiLCJleHAiOjE3OTc1MTU5OTZ9.7I_R4Kd-0W0p_eo-ekunqVZY2crhhWA3OWqqe--xZFM'}
+make_subscription = <function make_subscription.<locals>.create at 0x109079b20>
+snapshot = <function snapshot.<locals>.<lambda> at 0x10907bd80>, period = 'year'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('period', ['week', 'month', 'year'])
+    def test_DEF_06_max_date_range_does_not_overflow(
+        http_client, auth_headers, make_subscription, snapshot, period,
+    ):
+        make_subscription(amount=100, period=period, start_date='9999-12-31')
+        before = snapshot()
+        response = http_client.get('/api/v1/analytics/expenses', headers=auth_headers,
+                                   params={'date_from': '9999-12-31', 'date_to': '9999-12-31'})
+        assert snapshot() == before
+>       assert response.status_code == 200
+E       assert 500 == 200
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests/test_defects.py:131: AssertionError
+____ test_DEF_07_nonfinite_amount_is_rejected_without_persisting[Infinity] _____
+
+http_client = <starlette.testclient.TestClient object at 0x108df8380>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYjljMzI4MmJiZTRmNDhhMjhiZjg0NzFhNDY2ZGM2ZDMiLCJleHAiOjE3OTc1MTU5OTZ9.oWqhyCCSBadSKTz8FeQmXG4CbA63SiBcjyjSIDWK0bU'}
+snapshot = <function snapshot.<locals>.<lambda> at 0x109090b80>
+amount = 'Infinity'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('amount', ['Infinity', '1e309'])
+    def test_DEF_07_nonfinite_amount_is_rejected_without_persisting(
+        http_client, auth_headers, snapshot, amount,
+    ):
+        before = snapshot()
+        response = http_client.post('/api/v1/subscriptions', headers=auth_headers,
+                                    json={**SUBSCRIPTION, 'amount': amount})
+>       assert (response.status_code, snapshot() == before) == (400, True)
+E       assert (201, False) == (400, True)
+E         
+E         At index 0 diff: 201 != 400
+E         Use -v to get more diff
+
+tests/test_defects.py:143: AssertionError
+______ test_DEF_07_nonfinite_amount_is_rejected_without_persisting[1e309] ______
+
+http_client = <starlette.testclient.TestClient object at 0x108e5a140>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwianRpIjoiYzA5YmMxYjU1NWNkNDU5OWE4MTIyMWE3NjU5ZGNjZDEiLCJleHAiOjE3OTc1MTU5OTZ9.ywIEjHCo-x1_HWx1B-wNSyvkpyM1_ltzfsGAkHKPccA'}
+snapshot = <function snapshot.<locals>.<lambda> at 0x108eecae0>
+amount = '1e309'
+
+    @pytest.mark.integration
+    @pytest.mark.parametrize('amount', ['Infinity', '1e309'])
+    def test_DEF_07_nonfinite_amount_is_rejected_without_persisting(
+        http_client, auth_headers, snapshot, amount,
+    ):
+        before = snapshot()
+        response = http_client.post('/api/v1/subscriptions', headers=auth_headers,
+                                    json={**SUBSCRIPTION, 'amount': amount})
+>       assert (response.status_code, snapshot() == before) == (400, True)
+E       assert (201, False) == (400, True)
+E         
+E         At index 0 diff: 201 != 400
+E         Use -v to get more diff
+
+tests/test_defects.py:143: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/pavellyamin/Downloads/FAST_API/backend/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.7-final-0 _______________
+
+Name                                    Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------------------------
+app/services/__init__.py                    0      0      0      0   100%
+app/services/analytics_service.py          38      0     18      0   100%
+app/services/auth_service.py               18      0      4      0   100%
+app/services/subscriptions_service.py      27      0      6      0   100%
+-----------------------------------------------------------------------------------
+TOTAL                                      83      0     28      0   100%
+Coverage JSON written to file docs/testing/artifacts/coverage.json
+=========================== short test summary info ============================
+FAILED tests/test_defects.py::test_DEF_01_billing_keeps_original_calendar_day[month-early]
+FAILED tests/test_defects.py::test_DEF_01_billing_keeps_original_calendar_day[month-anchor]
+FAILED tests/test_defects.py::test_DEF_01_billing_keeps_original_calendar_day[leap-early]
+FAILED tests/test_defects.py::test_DEF_01_billing_keeps_original_calendar_day[leap-anchor]
+FAILED tests/test_defects.py::test_DEF_01_calendar_anchor_is_preserved_in_api
+FAILED tests/test_defects.py::test_DEF_02_deleted_subscription_cannot_be_restored_by_status_patch
+FAILED tests/test_defects.py::test_DEF_02_deleted_subscription_stays_deleted_via_api
+FAILED tests/test_defects.py::test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-exp]
+FAILED tests/test_defects.py::test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-jti]
+FAILED tests/test_defects.py::test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[missing-sub]
+FAILED tests/test_defects.py::test_DEF_03_malformed_signed_jwt_is_401_not_200_or_500[invalid-sub]
+FAILED tests/test_defects.py::test_DEF_04_token_subject_must_reference_existing_user[list]
+FAILED tests/test_defects.py::test_DEF_04_token_subject_must_reference_existing_user[create]
+FAILED tests/test_defects.py::test_DEF_04_token_subject_must_reference_existing_user[analytics]
+FAILED tests/test_defects.py::test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account[ascii]
+FAILED tests/test_defects.py::test_DEF_05_passwords_different_after_72_bytes_cannot_authenticate_same_account[utf8]
+FAILED tests/test_defects.py::test_DEF_06_max_date_range_does_not_overflow[week]
+FAILED tests/test_defects.py::test_DEF_06_max_date_range_does_not_overflow[month]
+FAILED tests/test_defects.py::test_DEF_06_max_date_range_does_not_overflow[year]
+FAILED tests/test_defects.py::test_DEF_07_nonfinite_amount_is_rejected_without_persisting[Infinity]
+FAILED tests/test_defects.py::test_DEF_07_nonfinite_amount_is_rejected_without_persisting[1e309]
+21 failed, 145 passed, 1 warning in 29.55s
